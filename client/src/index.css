@@ -1,0 +1,388 @@
+@import "@fontsource-variable/golos-text";
+@import "@fontsource-variable/roboto-condensed";
+@import "tailwindcss" source(none);
+@source "./";
+
+/* Тёмная тема: класс .dark на <html> или на любом блоке (герой-секции тёмные всегда). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Токены темы ---------- */
+:root {
+  --canvas: #eef0f3;
+  --surface: #ffffff;
+  --surface-2: #f5f6f8;
+  --surface-3: #e9ecf0;
+  --fg: #0a0b0d;
+  --fg-muted: #4f5662;
+  --fg-subtle: #858c97;
+  --line: rgb(10 11 13 / 0.09);
+  --line-strong: rgb(10 11 13 / 0.2);
+  --accent: #2459e0;
+  --accent-strong: #1c47b8;
+  --accent-soft: rgb(36 89 224 / 0.09);
+  --danger: #d42828;
+  --danger-soft: rgb(212 40 40 / 0.08);
+  --success: #14803c;
+  --success-soft: rgb(20 128 60 / 0.09);
+  --warn: #a95a06;
+  --warn-soft: rgb(217 119 6 / 0.11);
+  --overlay: rgb(3 4 6 / 0.55);
+  --elev-card: 0 1px 2px rgb(10 11 13 / 0.05);
+  --elev-pop: 0 28px 70px -14px rgb(10 11 13 / 0.32), 0 2px 8px rgb(10 11 13 / 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #000000;
+  --surface: #0a0a0b;
+  --surface-2: #111214;
+  --surface-3: #1a1b1e;
+  --fg: #f3f4f5;
+  --fg-muted: #a2a6ad;
+  --fg-subtle: #6b7079;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --accent: #74a1ff;
+  --accent-strong: #9dbcff;
+  --accent-soft: rgb(116 161 255 / 0.13);
+  --danger: #ff7a7a;
+  --danger-soft: rgb(255 122 122 / 0.12);
+  --success: #5ee08f;
+  --success-soft: rgb(94 224 143 / 0.11);
+  --warn: #ffc15c;
+  --warn-soft: rgb(255 193 92 / 0.12);
+  --overlay: rgb(0 0 0 / 0.75);
+  --elev-card: none;
+  --elev-pop: 0 30px 90px -20px rgb(0 0 0 / 0.95), 0 0 0 1px rgb(255 255 255 / 0.09);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-overlay: var(--overlay);
+  --shadow-card: var(--elev-card);
+  --shadow-pop: var(--elev-pop);
+}
+
+@theme {
+  --font-sans: "Golos Text Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Roboto Condensed Variable", "Bahnschrift", "Arial Narrow", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-scale-in: scale-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-sheet-up: sheet-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drawer-in: drawer-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-toast-in: toast-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+/* Ключевые кадры — вне @theme, чтобы попадали в сборку, даже если используются только в style. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-up {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(3); opacity: 0; }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.5em); clip-path: inset(-15% -5% 100% -5%); }
+  to { opacity: 1; transform: none; clip-path: inset(-15% -5% -15% -5%); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@keyframes menu-item {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes shimmer-run {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(260%); }
+}
+@keyframes comet {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes marker-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+
+/* ---------- Типографика и приёмы ---------- */
+
+/* Подпись прописными с разрядкой — как в аэрокосмических интерфейсах. */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Заголовок: узкий гротеск, прописные, лёгкая разрядка. */
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+/* Крупные цифры показателей. */
+@utility stat-num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Появление с подъёмом; --i задаёт очередь в списке. */
+@utility reveal {
+  animation: fade-up 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(min(var(--i, 0), 14) * 60ms + var(--d, 0ms));
+}
+
+@utility reveal-fade {
+  animation: fade-in 0.7s ease-out both;
+  animation-delay: calc(min(var(--i, 0), 20) * 30ms + var(--d, 0ms));
+}
+
+/* Текст выезжает из-под маски. */
+@utility rise {
+  display: inline-block;
+  animation: rise 1.1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+}
+
+@utility page-in {
+  animation: page-in 0.6s var(--ease-out-expo) both;
+}
+
+@utility shimmer {
+  background-image: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 45%, var(--surface-2) 90%);
+  background-size: 250% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Кнопка-контур: заливка «въезжает» слева, текст инвертируется. */
+@utility btn-sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fg);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+  &:hover:not(:disabled)::before,
+  &:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  &:hover:not(:disabled),
+  &:focus-visible {
+    color: var(--canvas);
+    border-color: var(--fg);
+  }
+}
+
+/* Подчёркивание пункта меню растёт от левого края. */
+@utility nav-line {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  &:hover::after,
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Тонкая «сетка чертежа» для фона. */
+@utility blueprint {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Плёночное зерно поверх тёмных героев. */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--canvas);
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  body {
+    @apply bg-canvas text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 32%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--fg-subtle);
+  }
+  /* Поле автозаполнения браузера не должно «светиться» жёлтым в тёмной теме. */
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--fg);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+    caret-color: var(--fg);
+  }
+}
+
+/* Смена темы круговым раскрытием (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Для тех, кто отключил анимации в системе. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

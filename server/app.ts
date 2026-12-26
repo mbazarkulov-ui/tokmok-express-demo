@@ -45,7 +45,8 @@ export function createApp() {
     app.use(express.static(config.distDir, { index: false, maxAge: '1h' }));
     app.get(/^(?!\/api\/).*/, (_req, res) => {
       res.set('Cache-Control', 'no-cache');
-      res.sendFile(indexHtml);
+      // Путь задаёт сервер, а не посетитель. dotfiles: allow — иначе папка с точкой в пути к проекту даёт 404.
+      res.sendFile(indexHtml, { dotfiles: 'allow' });
     });
   } else {
     app.get('/', (_req, res) => {
